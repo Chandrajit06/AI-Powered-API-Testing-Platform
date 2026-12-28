@@ -1,9 +1,9 @@
 
 
 export interface UserProps {
-    id: String;
-    name: String;
-    image: String | null;
+    id: string;
+    name: string;
+    image: string | null;
     email: string;
     createdAt: Date;
     updatedAt: Date;
