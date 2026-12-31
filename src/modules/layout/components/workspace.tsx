@@ -5,8 +5,8 @@ import { Hint } from "@/components/ui/hint";
 import { Loader, Plus, User } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { Separator } from "@/components/ui/separator";
+import { useGetWorkspaces } from "@/modules/workspace/hooks/workspace";
 // import CreateWorkspace from "./create-workspace";
-// import { useWorkspaces } from "@/modules/workspace/hooks/workspace";
 // import { useWorkspaceStore } from "../store";
 import {
   Select,
@@ -17,6 +17,13 @@ import {
 } from "@/components/ui/select";
 
 const Workspace = () => {
+    const {data: workspaces, isLoading} = useGetWorkspaces();
+
+    if(isLoading)
+        return <Loader className="animate-spin size-4 text-indigo-400" />;
+    if(!workspaces || workspaces.length === 0)
+        return <div>No workspace found</div>;
+
     return (
         <div>
             <Hint label="Change Workspace">

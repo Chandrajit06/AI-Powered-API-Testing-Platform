@@ -4,7 +4,7 @@ import db from "@/lib/db";
 import { getCurrentUser } from "@/modules/authentication/actions";
 import { MEMBER_ROLE } from "@prisma/client";
 
-export const initializeWorkspace = async () => {
+export async function initializeWorkspace() {
     const user = await getCurrentUser();
     if(!user){
         return {
@@ -112,7 +112,10 @@ ownerId: user.id: you own it.
 members: { some: { userId: user.id } }: at least one of its members is you.
 */
 
-export const getWorkspaceById = async (id: string) => {
+export async function getWorkspaceById(id: string) {
+    const user = await getCurrentUser();
+    if (!user) return { success: false, error: "User not found" };
+
     try{
         const workspace = await db.workspace.findUnique({
             where: { id },
