@@ -35,7 +35,7 @@ const Workspace = () => {
         <div>
             <Hint label="Change Workspace">
                 <Select
-                    value={selectedWorkspace?.id}
+                    value={selectedWorkspace?.id ?? ""}
                     onValueChange={(id) => {
                         const ws = workspaces.find((w) => w.id === id);
                         if(ws)      setSelectedWorkspace(ws);
@@ -44,19 +44,21 @@ const Workspace = () => {
                     <SelectTrigger className="border border-indigo-400 bg-indigo-400/10 hover:bg-indigo-400/20 text-indigo-400 hover:text-indigo-300 flex flex-row items-center space-x-1">
                         <User className="size-4 text-indigo-400" />
                         <span className="text-sm text-indigo-400 font-semibold">
-                            <SelectValue placeholder="Select workspace" />
+                            <SelectValue placeholder="Select workspace">
+                                {selectedWorkspace?.name}
+                            </SelectValue>
                         </span>
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="min-w-35">
                         {workspaces.map((ws) => (
-                            <SelectItem key={ws.id} value={ws.name}>
+                            <SelectItem key={ws.id} value={ws.id}>
                                 {ws.name}
                             </SelectItem>
                         ))}
                         <Separator className="my-1" />
                         <div className="p-2 flex flex-row justify-between items-center">
                             <span className="text-sm font-semibold text-zinc-600">My Workspaces</span>
-                            <Button size="icon" variant="outline" onClick={() => setIsModalOpen(true)}>
+                            <Button size="icon" variant="outline" className="shrink-0" onClick={() => setIsModalOpen(true)}>
                                 <Plus size={16} className="text-indigo-400" />
                             </Button>
                         </div>

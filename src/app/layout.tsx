@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
     title: "Syncpoint",
-    description: "AI powered collaborative API testing platform",
+    description: "AI-powered collaborative API testing platform",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
